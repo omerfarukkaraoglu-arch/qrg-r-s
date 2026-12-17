@@ -6,6 +6,7 @@ import {
   FileSpreadsheet,
   Printer,
   ScanLine,
+  Tv,
   ArrowRight,
   Building2,
 } from "lucide-react";
@@ -29,7 +30,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/tv"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+            >
+              <Tv className="h-4 w-4 text-emerald-600" />
+              <span className="hidden sm:inline">Canlı TV Ekranı</span>
+            </Link>
             <Link
               href="/kiosk"
               className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"

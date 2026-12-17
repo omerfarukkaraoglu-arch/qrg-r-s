@@ -19,6 +19,7 @@ import {
   UserCog,
   Settings,
   ScanLine,
+  Tv,
   LogOut,
   Menu,
   X,
@@ -145,6 +146,17 @@ export function AdminShell({ children }: { children: ReactNode }) {
         : institutions.find((i) => i.id === selectedInstitutionId)?.name ||
           "Kurum Seçin";
 
+  const activeInstCode =
+    user.role === "INSTITUTION_ADMIN"
+      ? user.institution?.code || ""
+      : selectedInstitutionId !== "all"
+        ? institutions.find((i) => i.id === selectedInstitutionId)?.code || ""
+        : institutions[0]?.code || "";
+
+  const tvHref = activeInstCode
+    ? `/tv?code=${encodeURIComponent(activeInstCode)}`
+    : "/tv";
+
   return (
     <AdminContext.Provider
       value={{
@@ -222,7 +234,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
               );
             })}
 
-            <div className="my-3 border-t border-slate-100 pt-3">
+            <div className="my-3 space-y-1.5 border-t border-slate-100 pt-3">
+              <Link
+                href={tvHref}
+                target="_blank"
+                className="flex items-center gap-3 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
+              >
+                <Tv className="h-4 w-4 text-indigo-600" />
+                Canlı TV Ekranını Aç
+              </Link>
               <Link
                 href="/kiosk"
                 target="_blank"

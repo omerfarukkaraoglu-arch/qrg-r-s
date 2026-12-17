@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { ensureBootstrapped } from "@/lib/bootstrap";
 import {
   createSessionToken,
   SESSION_COOKIE_NAME,
@@ -15,6 +16,7 @@ const loginSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    await ensureBootstrapped();
     const body = await request.json();
     const parsed = loginSchema.safeParse(body);
 

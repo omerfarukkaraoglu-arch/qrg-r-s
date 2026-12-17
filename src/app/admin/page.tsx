@@ -10,6 +10,7 @@ import {
   QrCode,
   FileSpreadsheet,
   ScanLine,
+  Tv,
   RefreshCw,
   ArrowRight,
 } from "lucide-react";
@@ -223,6 +224,27 @@ export default function AdminDashboardPage() {
                 </div>
                 <div className="text-xs text-slate-500">
                   Tek tek veya Excel/CSV ile toplu öğrenci yükleyin
+                </div>
+              </div>
+            </div>
+            <ArrowRight className="h-4 w-4 text-slate-400" />
+          </Link>
+
+          <Link
+            href="/tv"
+            target="_blank"
+            className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/30"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                <Tv className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="font-semibold text-slate-900">
+                  Canlı TV Karşılama Ekranı
+                </div>
+                <div className="text-xs text-slate-500">
+                  Giriş yapan öğrencileri TV&apos;de anlık karşılayın
                 </div>
               </div>
             </div>

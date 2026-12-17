@@ -39,6 +39,16 @@ npm run dev
 
 Uygulama `http://localhost:3000` adresinde çalışacaktır.
 
+## Vercel'de Canlıya Alma (PostgreSQL)
+
+1. Bu depoyu GitHub'a gönderin (`git push -u origin main`).
+2. [Vercel](https://vercel.com) panelinde **Add New → Project** bölümünden `qrg-r-s` deposunu içe aktarın.
+3. Ücretsiz bir bulut PostgreSQL veritabanı oluşturun (Vercel içindeki **Storage → Create Database → Neon / Prisma Postgres** veya **Supabase**).
+4. Vercel proje ayarlarında (**Settings → Environment Variables**) şu değişkenleri tanımlayın:
+   - `DATABASE_URL`: PostgreSQL bağlantı adresiniz (`postgresql://...`)
+   - `JWT_SECRET`: Uzun, rastgele bir gizli anahtar (örn. 32+ karakter)
+5. **Deploy** butonuna basın. `vercel.json` içindeki `npm run vercel-build` komutu tabloları otomatik olarak oluşturur (`prisma db push`). İlk girişte veritabanı boşsa varsayılan **Sistem Admini** ve **Kurum Admini** hesapları otomatik oluşturulur.
+
 ## Varsayılan Test Hesapları
 
 - **Sistem Admini**: `admin@yurtqr.com` / `Admin123!`

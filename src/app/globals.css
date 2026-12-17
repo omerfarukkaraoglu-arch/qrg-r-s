@@ -9,12 +9,12 @@
   }
 }
 
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm;
-  }
+.qr-crisp {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
 
+@media print {
   body {
     background: #ffffff !important;
     color: #000000 !important;
