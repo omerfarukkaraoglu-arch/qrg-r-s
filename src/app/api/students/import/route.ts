@@ -106,6 +106,16 @@ export async function POST(request: Request) {
         continue;
       }
 
+      const schoolName = pickField(row, [
+        "gittigiokul",
+        "okul",
+        "okuladi",
+        "okulu",
+        "lise",
+        "universite",
+        "school",
+        "schoolname",
+      ]);
       const studentNo = pickField(row, [
         "ogrencino",
         "ogrno",
@@ -133,6 +143,7 @@ export async function POST(request: Request) {
       await prisma.student.create({
         data: {
           fullName,
+          schoolName,
           studentNo,
           roomNo,
           grade,

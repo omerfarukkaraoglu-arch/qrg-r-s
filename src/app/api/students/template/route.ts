@@ -5,6 +5,7 @@ export async function GET() {
   const sampleRows = [
     {
       "Ad Soyad": "Örnek Öğrenci 1",
+      "Gittiği Okul": "Atatürk Anadolu Lisesi",
       "Öğrenci No": "2026101",
       "Oda No": "101",
       "Sınıf / Bölüm": "10-A",
@@ -12,6 +13,7 @@ export async function GET() {
     },
     {
       "Ad Soyad": "Örnek Öğrenci 2",
+      "Gittiği Okul": "Cumhuriyet Fen Lisesi",
       "Öğrenci No": "2026102",
       "Oda No": "102",
       "Sınıf / Bölüm": "11-B",
@@ -22,6 +24,7 @@ export async function GET() {
   const worksheet = XLSX.utils.json_to_sheet(sampleRows);
   worksheet["!cols"] = [
     { wch: 24 },
+    { wch: 26 },
     { wch: 14 },
     { wch: 10 },
     { wch: 16 },

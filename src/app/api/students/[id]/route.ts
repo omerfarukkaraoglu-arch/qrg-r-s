@@ -6,6 +6,7 @@ import { generateQrToken } from "@/lib/qr";
 
 const updateStudentSchema = z.object({
   fullName: z.string().min(2).max(120).optional(),
+  schoolName: z.string().max(120).optional().nullable(),
   studentNo: z.string().max(40).optional().nullable(),
   roomNo: z.string().max(40).optional().nullable(),
   grade: z.string().max(40).optional().nullable(),
@@ -49,6 +50,9 @@ export async function PATCH(
     const data: Record<string, unknown> = {};
     if (parsed.data.fullName !== undefined) {
       data.fullName = parsed.data.fullName.trim();
+    }
+    if (parsed.data.schoolName !== undefined) {
+      data.schoolName = parsed.data.schoolName?.trim() || null;
     }
     if (parsed.data.studentNo !== undefined) {
       data.studentNo = parsed.data.studentNo?.trim() || null;

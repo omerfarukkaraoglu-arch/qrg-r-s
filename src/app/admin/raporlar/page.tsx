@@ -22,6 +22,7 @@ import { useAdminContext } from "@/components/AdminShell";
 interface ReportRecord {
   studentId: string;
   fullName: string;
+  schoolName: string | null;
   studentNo: string | null;
   roomNo: string | null;
   grade: string | null;
@@ -160,6 +161,7 @@ export default function AttendanceReportsPage() {
       const q = search.trim().toLocaleLowerCase("tr-TR");
       return (
         r.fullName.toLocaleLowerCase("tr-TR").includes(q) ||
+        (r.schoolName || "").toLocaleLowerCase("tr-TR").includes(q) ||
         (r.studentNo || "").toLocaleLowerCase("tr-TR").includes(q) ||
         (r.roomNo || "").toLocaleLowerCase("tr-TR").includes(q) ||
         (r.grade || "").toLocaleLowerCase("tr-TR").includes(q)
@@ -329,7 +331,7 @@ export default function AttendanceReportsPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Öğrenci adı, no, oda veya sınıf ara..."
+            placeholder="Öğrenci adı, okul, no, oda veya sınıf ara..."
             className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-4 pl-10 text-sm outline-none focus:border-indigo-500 focus:bg-white"
           />
         </div>
@@ -381,9 +383,15 @@ export default function AttendanceReportsPage() {
                       <div className="font-semibold text-slate-900">
                         {r.fullName}
                       </div>
-                      {r.studentNo && (
-                        <div className="font-mono text-xs text-slate-400">
-                          {r.studentNo}
+                      {(r.schoolName || r.studentNo) && (
+                        <div className="text-xs text-slate-500">
+                          {r.schoolName || ""}
+                          {r.schoolName && r.studentNo ? " • " : ""}
+                          {r.studentNo ? (
+                            <span className="font-mono text-slate-400">
+                              {r.studentNo}
+                            </span>
+                          ) : null}
                         </div>
                       )}
                     </td>

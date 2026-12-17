@@ -70,6 +70,7 @@ export async function GET(request: Request) {
       return {
         studentId: s.id,
         fullName: s.fullName,
+        schoolName: s.schoolName,
         studentNo: s.studentNo,
         roomNo: s.roomNo,
         grade: s.grade,

@@ -22,6 +22,7 @@ import { useAdminContext } from "@/components/AdminShell";
 interface StudentRow {
   id: string;
   fullName: string;
+  schoolName: string | null;
   studentNo: string | null;
   roomNo: string | null;
   grade: string | null;
@@ -52,6 +53,7 @@ export default function StudentsPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [editingStudent, setEditingStudent] = useState<StudentRow | null>(null);
   const [formFullName, setFormFullName] = useState("");
+  const [formSchoolName, setFormSchoolName] = useState("");
   const [formStudentNo, setFormStudentNo] = useState("");
   const [formRoomNo, setFormRoomNo] = useState("");
   const [formGrade, setFormGrade] = useState("");
@@ -96,6 +98,7 @@ export default function StudentsPage() {
   function openAddModal() {
     setEditingStudent(null);
     setFormFullName("");
+    setFormSchoolName("");
     setFormStudentNo("");
     setFormRoomNo("");
     setFormGrade("");
@@ -111,6 +114,7 @@ export default function StudentsPage() {
   function openEditModal(s: StudentRow) {
     setEditingStudent(s);
     setFormFullName(s.fullName);
+    setFormSchoolName(s.schoolName || "");
     setFormStudentNo(s.studentNo || "");
     setFormRoomNo(s.roomNo || "");
     setFormGrade(s.grade || "");
@@ -135,6 +139,7 @@ export default function StudentsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: formFullName,
+          schoolName: formSchoolName || null,
           studentNo: formStudentNo || null,
           roomNo: formRoomNo || null,
           grade: formGrade || null,
@@ -337,7 +342,7 @@ export default function StudentsPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Ad soyad, öğrenci no, oda veya sınıf ara..."
+            placeholder="Ad soyad, okul, öğrenci no, oda veya sınıf ara..."
             className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-4 pl-10 text-sm outline-none focus:border-indigo-500 focus:bg-white"
           />
         </div>
@@ -354,6 +359,7 @@ export default function StudentsPage() {
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-500 uppercase">
               <tr>
                 <th className="px-5 py-3.5">Ad Soyad</th>
+                <th className="px-4 py-3.5">Gittiği Okul</th>
                 <th className="px-4 py-3.5">Öğrenci No</th>
                 <th className="px-4 py-3.5">Oda / Sınıf</th>
                 {user.role === "SUPER_ADMIN" && (
@@ -368,7 +374,7 @@ export default function StudentsPage() {
               {loading ? (
                 <tr>
                   <td
-                    colSpan={user.role === "SUPER_ADMIN" ? 7 : 6}
+                    colSpan={user.role === "SUPER_ADMIN" ? 8 : 7}
                     className="px-5 py-10 text-center text-slate-500"
                   >
                     <Loader2 className="mx-auto h-6 w-6 animate-spin text-indigo-600" />
@@ -377,7 +383,7 @@ export default function StudentsPage() {
               ) : students.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={user.role === "SUPER_ADMIN" ? 7 : 6}
+                    colSpan={user.role === "SUPER_ADMIN" ? 8 : 7}
                     className="px-5 py-12 text-center text-slate-500"
                   >
                     Kayıtlı öğrenci bulunamadı. Yeni öğrenci ekleyebilir veya
@@ -399,6 +405,9 @@ export default function StudentsPage() {
                       {s.phone && (
                         <div className="text-xs text-slate-400">{s.phone}</div>
                       )}
+                    </td>
+                    <td className="px-4 py-3.5 text-sm text-slate-700">
+                      {s.schoolName || "-"}
                     </td>
                     <td className="px-4 py-3.5 font-mono text-xs text-slate-600">
                       {s.studentNo || "-"}
@@ -527,6 +536,19 @@ export default function StudentsPage() {
                 />
               </div>
 
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  Gittiği Okul
+                </label>
+                <input
+                  type="text"
+                  value={formSchoolName}
+                  onChange={(e) => setFormSchoolName(e.target.value)}
+                  placeholder="Örn: Atatürk Anadolu Lisesi"
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
+                />
+              </div>
+
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-700">
@@ -626,7 +648,7 @@ export default function StudentsPage() {
             <div className="mb-4 rounded-xl border border-indigo-100 bg-indigo-50/70 p-4 text-xs leading-relaxed text-indigo-900">
               <p className="font-semibold">Beklenen sütunlar:</p>
               <p className="mt-1">
-                <strong>Ad Soyad</strong> (zorunlu), Öğrenci No, Oda No, Sınıf /
+                <strong>Ad Soyad</strong> (zorunlu), Gittiği Okul, Öğrenci No, Oda No, Sınıf /
                 Bölüm, Telefon. Yüklenen her öğrenci için otomatik benzersiz QR
                 kod üretilir.
               </p>

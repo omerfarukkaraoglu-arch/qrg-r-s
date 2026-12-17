@@ -7,6 +7,7 @@ import { formatIstanbulTime, getIstanbulDateKey } from "@/lib/time";
 
 const createStudentSchema = z.object({
   fullName: z.string().min(2, "Öğrenci adı soyadı en az 2 karakter olmalıdır.").max(120),
+  schoolName: z.string().max(120).optional().nullable(),
   studentNo: z.string().max(40).optional().nullable(),
   roomNo: z.string().max(40).optional().nullable(),
   grade: z.string().max(40).optional().nullable(),
@@ -53,6 +54,7 @@ export async function GET(request: Request) {
           const q = search.toLocaleLowerCase("tr-TR");
           return (
             s.fullName.toLocaleLowerCase("tr-TR").includes(q) ||
+            (s.schoolName || "").toLocaleLowerCase("tr-TR").includes(q) ||
             (s.studentNo || "").toLocaleLowerCase("tr-TR").includes(q) ||
             (s.roomNo || "").toLocaleLowerCase("tr-TR").includes(q) ||
             (s.grade || "").toLocaleLowerCase("tr-TR").includes(q)
@@ -67,6 +69,7 @@ export async function GET(request: Request) {
         return {
           id: s.id,
           fullName: s.fullName,
+          schoolName: s.schoolName,
           studentNo: s.studentNo,
           roomNo: s.roomNo,
           grade: s.grade,
@@ -127,6 +130,7 @@ export async function POST(request: Request) {
     const created = await prisma.student.create({
       data: {
         fullName: parsed.data.fullName.trim(),
+        schoolName: parsed.data.schoolName?.trim() || null,
         studentNo: parsed.data.studentNo?.trim() || null,
         roomNo: parsed.data.roomNo?.trim() || null,
         grade: parsed.data.grade?.trim() || null,
