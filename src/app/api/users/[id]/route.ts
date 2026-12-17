@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 
 const updateUserSchema = z.object({
   name: z.string().min(2).max(100).optional(),
+  email: z.string().email("Geçerli bir e-posta adresi girin.").optional(),
   password: z.string().min(6).optional(),
   role: z.enum(["SUPER_ADMIN", "INSTITUTION_ADMIN"]).optional(),
   institutionId: z.string().nullable().optional(),
@@ -33,6 +34,19 @@ export async function PATCH(
 
     const data: Record<string, unknown> = {};
     if (parsed.data.name !== undefined) data.name = parsed.data.name.trim();
+    if (parsed.data.email !== undefined) {
+      const nextEmail = parsed.data.email.trim().toLowerCase();
+      const duplicate = await prisma.user.findFirst({
+        where: { email: nextEmail, NOT: { id } },
+      });
+      if (duplicate) {
+        return NextResponse.json(
+          { error: "Bu e-posta adresi başka bir hesapta kullanılıyor." },
+          { status: 409 }
+        );
+      }
+      data.email = nextEmail;
+    }
     if (parsed.data.active !== undefined) data.active = parsed.data.active;
     if (parsed.data.role !== undefined) {
       data.role = parsed.data.role;

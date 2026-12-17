@@ -101,12 +101,12 @@ export default function AdminUsersPage() {
 
       const payload: Record<string, unknown> = {
         name,
+        email,
         role,
         institutionId: role === "SUPER_ADMIN" ? null : institutionId || null,
         active,
       };
       if (!editing) {
-        payload.email = email;
         payload.password = password;
       } else if (password.trim()) {
         payload.password = password;
@@ -298,20 +298,18 @@ export default function AdminUsersPage() {
                 />
               </div>
 
-              {!editing && (
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    E-posta *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
-                  />
-                </div>
-              )}
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  E-posta *
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
+                />
+              </div>
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-700">

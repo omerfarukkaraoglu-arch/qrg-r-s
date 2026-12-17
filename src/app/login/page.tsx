@@ -3,7 +3,7 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { QrCode, Lock, Mail, ArrowLeft, Loader2, Shield, Building2 } from "lucide-react";
+import { QrCode, Lock, Mail, ArrowLeft, Loader2 } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,12 +37,6 @@ export default function LoginPage() {
       setError("Sunucuya bağlanılamadı. Lütfen tekrar deneyin.");
       setLoading(false);
     }
-  }
-
-  function fillDemo(demoEmail: string, demoPassword: string) {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setError(null);
   }
 
   return (
@@ -91,7 +85,7 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ornek@yurtqr.com"
+                  placeholder="ornek@kurumunuz.com"
                   className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
@@ -133,30 +127,6 @@ export default function LoginPage() {
               )}
             </button>
           </form>
-
-          <div className="mt-6 border-t border-slate-100 pt-5">
-            <p className="mb-2.5 text-center text-xs font-medium text-slate-500">
-              Hızlı Test Hesapları (Tek Tıkla Doldur)
-            </p>
-            <div className="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => fillDemo("admin@yurtqr.com", "Admin123!")}
-                className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
-              >
-                <Shield className="h-3.5 w-3.5 text-indigo-600" />
-                Sistem Admini
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemo("kurum@yurtqr.com", "Kurum123!")}
-                className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
-              >
-                <Building2 className="h-3.5 w-3.5 text-emerald-600" />
-                Kurum Admini
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>

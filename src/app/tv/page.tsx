@@ -90,6 +90,7 @@ function TvDisplayInner() {
 
   const [feed, setFeed] = useState<TvFeedResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [emptyMessage, setEmptyMessage] = useState<string | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [clock, setClock] = useState("");
@@ -177,10 +178,20 @@ function TvDisplayInner() {
         const res = await fetch(`/api/tv/feed?${qs.toString()}`, {
           cache: "no-store",
         });
-        if (!res.ok || cancelled) return;
+        if (cancelled) return;
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          setEmptyMessage(
+            errJson.error || "Henüz aktif bir kurum tanımlanmamış."
+          );
+          setFeed(null);
+          setLoading(false);
+          return;
+        }
         const data: TvFeedResponse = await res.json();
         if (cancelled) return;
 
+        setEmptyMessage(null);
         setFeed(data);
         setLoading(false);
 
@@ -361,6 +372,23 @@ function TvDisplayInner() {
             <p className="mt-4 text-lg text-slate-400">
               Canlı TV ekranı hazırlanıyor...
             </p>
+          </div>
+        ) : emptyMessage ? (
+          <div className="mx-auto max-w-lg rounded-3xl border border-white/10 bg-white/[0.04] p-10 text-center">
+            <Building2 className="mx-auto h-14 w-14 text-slate-500" />
+            <h2 className="mt-4 text-2xl font-bold text-white">
+              {emptyMessage}
+            </h2>
+            <p className="mt-2 text-sm text-slate-400">
+              Yönetim panelinden bir kurum eklediğinizde canlı karşılama ekranı
+              burada otomatik olarak aktifleşecektir.
+            </p>
+            <Link
+              href="/admin/kurumlar"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"
+            >
+              Kurum Ekle
+            </Link>
           </div>
         ) : activeWelcome ? (
           /* SPOTLIGHT WELCOME SCREEN WHEN STUDENT CHECKS IN */
